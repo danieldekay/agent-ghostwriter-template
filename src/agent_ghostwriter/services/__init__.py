@@ -19,7 +19,7 @@ from .storage_service import (
 __all__ = [
     # Config services
     "YamlConfigLoader",
-    "FileConfigRepository", 
+    "FileConfigRepository",
     "DirectoryManager",
     # Content services
     "OpenAILLMClient",

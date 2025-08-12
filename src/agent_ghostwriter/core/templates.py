@@ -2,7 +2,6 @@
 
 import asyncio
 from pathlib import Path
-from typing import Dict, Optional
 
 import aiofiles
 
@@ -13,7 +12,7 @@ class TemplateManager:
     def __init__(self, templates_dir: Path) -> None:
         """Initialize template manager."""
         self.templates_dir = templates_dir
-        self._cache: Dict[str, str] = {}
+        self._cache: dict[str, str] = {}
 
     async def load_template(self, template_name: str) -> str:
         """Load a template from disk or cache."""

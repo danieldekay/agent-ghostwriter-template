@@ -1,8 +1,7 @@
 """Storage interfaces following SOLID principles."""
 
-from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Protocol
+from typing import Any, Protocol
 
 
 class IFileStorage(Protocol):
@@ -24,7 +23,7 @@ class IFileStorage(Protocol):
         """Delete file."""
         ...
 
-    async def list_files(self, directory: Path, pattern: str = "*") -> List[Path]:
+    async def list_files(self, directory: Path, pattern: str = "*") -> list[Path]:
         """List files in directory matching pattern."""
         ...
 
@@ -40,7 +39,7 @@ class ITemplateRepository(Protocol):
         """Save template content."""
         ...
 
-    async def list_templates(self) -> List[str]:
+    async def list_templates(self) -> list[str]:
         """List available template names."""
         ...
 
@@ -56,11 +55,11 @@ class ITemplateRepository(Protocol):
 class ICacheRepository(Protocol):
     """Interface for caching operations."""
 
-    async def get(self, key: str) -> Optional[Any]:
+    async def get(self, key: str) -> Any | None:
         """Get cached value."""
         ...
 
-    async def set(self, key: str, value: Any, ttl: Optional[int] = None) -> None:
+    async def set(self, key: str, value: Any, ttl: int | None = None) -> None:
         """Set cached value with optional TTL."""
         ...
 
@@ -86,7 +85,7 @@ class IOutputRepository(Protocol):
         """Save generated content to output file."""
         ...
 
-    async def get_output_history(self) -> List[Dict[str, Any]]:
+    async def get_output_history(self) -> list[dict[str, Any]]:
         """Get history of generated outputs."""
         ...
 

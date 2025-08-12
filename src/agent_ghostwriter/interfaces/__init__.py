@@ -6,7 +6,7 @@ from .storage import IFileStorage, ITemplateRepository
 
 __all__ = [
     "IConfigLoader",
-    "IConfigRepository", 
+    "IConfigRepository",
     "IContentGenerator",
     "IPromptProcessor",
     "IFileStorage",

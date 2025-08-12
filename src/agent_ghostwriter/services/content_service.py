@@ -1,7 +1,6 @@
 """SOLID-compliant content generation implementations."""
 
-import asyncio
-from typing import Any, Dict, Optional
+from typing import Any
 
 import httpx
 
@@ -9,7 +8,6 @@ from ..interfaces.content import (
     GenerationRequest,
     GenerationResponse,
     IContentFormatter,
-    IContentGenerator,
     IContentValidator,
     ILLMClient,
     IPromptProcessor,
@@ -20,7 +18,7 @@ from ..interfaces.storage import ITemplateRepository
 class OpenAILLMClient:
     """OpenAI LLM client implementation."""
 
-    def __init__(self, api_key: str, base_url: Optional[str] = None) -> None:
+    def __init__(self, api_key: str, base_url: str | None = None) -> None:
         """Initialize OpenAI client."""
         self.api_key = api_key
         self.base_url = base_url or "https://api.openai.com/v1"
@@ -35,7 +33,7 @@ class OpenAILLMClient:
     ) -> str:
         """Generate text using OpenAI API."""
         headers = {"Authorization": f"Bearer {self.api_key}"}
-        
+
         payload = {
             "model": kwargs.get("model", "gpt-3.5-turbo"),
             "messages": [{"role": "user", "content": prompt}],
@@ -50,10 +48,10 @@ class OpenAILLMClient:
                 json=payload,
             )
             response.raise_for_status()
-            
+
             data = response.json()
             return data["choices"][0]["message"]["content"]
-        
+
         except Exception as e:
             raise RuntimeError(f"LLM generation failed: {e}") from e
 
@@ -91,7 +89,7 @@ class TemplatePromptProcessor:
         """Initialize with template repository."""
         self.template_repository = template_repository
 
-    async def process_prompt(self, prompt: str, template: Optional[str] = None) -> str:
+    async def process_prompt(self, prompt: str, template: str | None = None) -> str:
         """Process and enhance prompt with template."""
         if not template:
             return prompt
@@ -120,18 +118,18 @@ class BasicContentValidator:
         # Basic validation rules
         if not content or len(content.strip()) < 10:
             return False
-        
+
         # Check for common errors
         if content.lower().startswith("error") or "failed" in content.lower():
             return False
-            
+
         return True
 
-    def get_content_metrics(self, content: str) -> Dict[str, Any]:
+    def get_content_metrics(self, content: str) -> dict[str, Any]:
         """Get content quality metrics."""
         words = content.split()
         sentences = content.count('.') + content.count('!') + content.count('?')
-        
+
         return {
             "word_count": len(words),
             "character_count": len(content),
@@ -165,7 +163,7 @@ class MarkdownContentFormatter:
         # This is a very basic implementation
         lines = content.split('\n')
         html_lines = []
-        
+
         for line in lines:
             if line.startswith('# '):
                 html_lines.append(f"<h1>{line[2:]}</h1>")
@@ -177,7 +175,7 @@ class MarkdownContentFormatter:
                 html_lines.append("<br>")
             else:
                 html_lines.append(f"<p>{line}</p>")
-        
+
         return '\n'.join(html_lines)
 
     def _markdown_to_plain(self, content: str) -> str:
@@ -238,11 +236,11 @@ class ContentGenerationService:
         """Validate generation request."""
         if not request.prompt or len(request.prompt.strip()) < 3:
             return False
-        
+
         if request.max_tokens and request.max_tokens < 1:
             return False
-            
+
         if request.temperature and (request.temperature < 0 or request.temperature > 2):
             return False
-            
+
         return True

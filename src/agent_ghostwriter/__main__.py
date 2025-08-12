@@ -1,7 +1,6 @@
 """Command line interface for Agent Ghostwriter."""
 
 import sys
-from typing import Optional
 
 import click
 from rich.console import Console
@@ -23,7 +22,7 @@ console = Console()
     "--config", "-c", type=click.Path(exists=True), help="Path to configuration file"
 )
 @click.pass_context
-def cli(ctx: click.Context, config: Optional[str]) -> None:
+def cli(ctx: click.Context, config: str | None) -> None:
     """Agent Ghostwriter - AI-powered content generation toolkit."""
     ctx.ensure_object(dict)
 
@@ -41,7 +40,7 @@ def cli(ctx: click.Context, config: Optional[str]) -> None:
 @click.option("--template", "-t", type=str, help="Template to use")
 @click.pass_context
 def generate(
-    ctx: click.Context, prompt: str, output: Optional[str], template: Optional[str]
+    ctx: click.Context, prompt: str, output: str | None, template: str | None
 ) -> None:
     """Generate content based on a prompt."""
     try:

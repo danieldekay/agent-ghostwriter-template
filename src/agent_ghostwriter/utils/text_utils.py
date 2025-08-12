@@ -1,7 +1,6 @@
 """Text processing utility functions."""
 
 import re
-from typing import List
 
 
 def clean_text(text: str) -> str:
@@ -54,7 +53,7 @@ def count_tokens(text: str) -> int:
     return len(words)
 
 
-def extract_keywords(text: str, max_keywords: int = 10) -> List[str]:
+def extract_keywords(text: str, max_keywords: int = 10) -> list[str]:
     """Extract potential keywords from text."""
     # Simple keyword extraction - split on word boundaries
     words = re.findall(r"\b[a-zA-Z]{3,}\b", text.lower())
@@ -69,7 +68,7 @@ def extract_keywords(text: str, max_keywords: int = 10) -> List[str]:
     return [word for word, count in sorted_words[:max_keywords]]
 
 
-def format_list(items: List[str], style: str = "bullet") -> str:
+def format_list(items: list[str], style: str = "bullet") -> str:
     """Format a list of items in various styles."""
     if not items:
         return ""

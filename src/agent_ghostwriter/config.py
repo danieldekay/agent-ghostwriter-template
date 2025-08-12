@@ -1,9 +1,7 @@
 """Configuration management for Agent Ghostwriter following SOLID principles."""
 
 from pathlib import Path
-from typing import Any, Dict, Optional
 
-import yaml
 from pydantic import BaseModel, Field
 
 from .services.config_service import (
@@ -22,8 +20,8 @@ class Config(BaseModel):
     temperature: float = Field(default=0.7, description="Generation temperature")
 
     # API settings
-    api_base_url: Optional[str] = Field(default=None, description="API base URL")
-    api_key: Optional[str] = Field(default=None, description="API key")
+    api_base_url: str | None = Field(default=None, description="API base URL")
+    api_key: str | None = Field(default=None, description="API key")
 
     # File paths
     templates_dir: Path = Field(
@@ -32,7 +30,7 @@ class Config(BaseModel):
     output_dir: Path = Field(default=Path("output"), description="Output directory")
 
     # Internal
-    config_file: Optional[str] = Field(default=None, description="Config file path")
+    config_file: str | None = Field(default=None, description="Config file path")
 
     class Config:
         """Pydantic configuration."""
@@ -41,7 +39,7 @@ class Config(BaseModel):
         use_enum_values = True
 
     @classmethod
-    def load(cls, config_path: Optional[str] = None) -> "Config":
+    def load(cls, config_path: str | None = None) -> "Config":
         """Load configuration from file using dependency injection."""
         config_loader = YamlConfigLoader()
         config_repository = FileConfigRepository()
@@ -59,11 +57,11 @@ class Config(BaseModel):
             if config_loader.validate(data):
                 config = cls(**data)
                 config.config_file = config_path
-                
+
                 # Ensure directories exist using directory manager
                 directory_manager.ensure_directory(config.templates_dir)
                 directory_manager.ensure_directory(config.output_dir)
-                
+
                 return config
 
         # Return default config

@@ -1,8 +1,7 @@
 """Configuration interfaces following SOLID principles."""
 
-from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Dict, Optional, Protocol
+from typing import Any, Protocol
 
 from pydantic import BaseModel
 
@@ -10,11 +9,11 @@ from pydantic import BaseModel
 class IConfigLoader(Protocol):
     """Interface for loading configuration from various sources."""
 
-    def load(self, source: str) -> Dict[str, Any]:
+    def load(self, source: str) -> dict[str, Any]:
         """Load configuration from a source."""
         ...
 
-    def validate(self, data: Dict[str, Any]) -> bool:
+    def validate(self, data: dict[str, Any]) -> bool:
         """Validate configuration data."""
         ...
 
@@ -26,7 +25,7 @@ class IConfigRepository(Protocol):
         """Save configuration to storage."""
         ...
 
-    def load(self, path: str) -> Optional[Dict[str, Any]]:
+    def load(self, path: str) -> dict[str, Any] | None:
         """Load configuration from storage."""
         ...
 
@@ -38,7 +37,7 @@ class IConfigRepository(Protocol):
 class IConfigValidator(Protocol):
     """Interface for configuration validation."""
 
-    def validate(self, config_data: Dict[str, Any]) -> bool:
+    def validate(self, config_data: dict[str, Any]) -> bool:
         """Validate configuration data."""
         ...
 
@@ -54,6 +53,6 @@ class IDirectoryManager(Protocol):
         """Ensure directory exists."""
         ...
 
-    def create_structure(self, base_path: Path, structure: Dict[str, Any]) -> None:
+    def create_structure(self, base_path: Path, structure: dict[str, Any]) -> None:
         """Create directory structure."""
         ...

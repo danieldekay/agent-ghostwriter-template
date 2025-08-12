@@ -2,16 +2,9 @@
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import aiofiles
-
-from ..interfaces.storage import (
-    ICacheRepository,
-    IFileStorage,
-    IOutputRepository,
-    ITemplateRepository,
-)
 
 
 class AsyncFileStorage:
@@ -38,7 +31,7 @@ class AsyncFileStorage:
         if path.exists():
             path.unlink()
 
-    async def list_files(self, directory: Path, pattern: str = "*") -> List[Path]:
+    async def list_files(self, directory: Path, pattern: str = "*") -> list[Path]:
         """List files in directory matching pattern."""
         if not directory.exists():
             return []
@@ -52,7 +45,7 @@ class FileTemplateRepository:
         """Initialize with templates directory and file storage."""
         self.templates_dir = templates_dir
         self.file_storage = file_storage
-        self._cache: Dict[str, str] = {}
+        self._cache: dict[str, str] = {}
 
     async def get_template(self, name: str) -> str:
         """Get template content by name."""
@@ -73,7 +66,7 @@ class FileTemplateRepository:
         await self.file_storage.write_file(template_path, content)
         self._cache[name] = content
 
-    async def list_templates(self) -> List[str]:
+    async def list_templates(self) -> list[str]:
         """List available template names."""
         template_files = await self.file_storage.list_files(
             self.templates_dir, "*.md"
@@ -97,13 +90,13 @@ class MemoryCacheRepository:
 
     def __init__(self) -> None:
         """Initialize cache."""
-        self._cache: Dict[str, Any] = {}
+        self._cache: dict[str, Any] = {}
 
-    async def get(self, key: str) -> Optional[Any]:
+    async def get(self, key: str) -> Any | None:
         """Get cached value."""
         return self._cache.get(key)
 
-    async def set(self, key: str, value: Any, ttl: Optional[int] = None) -> None:
+    async def set(self, key: str, value: Any, ttl: int | None = None) -> None:
         """Set cached value (TTL not implemented in this simple version)."""
         self._cache[key] = value
 
@@ -145,7 +138,7 @@ class FileOutputRepository:
 
         return output_path
 
-    async def get_output_history(self) -> List[Dict[str, Any]]:
+    async def get_output_history(self) -> list[dict[str, Any]]:
         """Get history of generated outputs."""
         if not await self.file_storage.exists(self.metadata_file):
             return []
@@ -165,16 +158,16 @@ class FileOutputRepository:
     async def _update_output_metadata(self, filename: str, format_type: str) -> None:
         """Update output metadata file."""
         history = await self.get_output_history()
-        
+
         from datetime import datetime
         entry = {
             "filename": filename,
             "format_type": format_type,
             "created_at": datetime.now().isoformat(),
         }
-        
+
         history.append(entry)
-        
+
         # Keep only last 100 entries
         if len(history) > 100:
             history = history[-100:]

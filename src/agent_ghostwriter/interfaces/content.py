@@ -1,7 +1,6 @@
 """Content generation interfaces following SOLID principles."""
 
-from abc import ABC, abstractmethod
-from typing import Any, Dict, Optional, Protocol
+from typing import Any, Protocol
 
 from pydantic import BaseModel
 
@@ -10,16 +9,16 @@ class GenerationRequest(BaseModel):
     """Request model for content generation."""
 
     prompt: str
-    template: Optional[str] = None
-    max_tokens: Optional[int] = None
-    temperature: Optional[float] = None
+    template: str | None = None
+    max_tokens: int | None = None
+    temperature: float | None = None
 
 
 class GenerationResponse(BaseModel):
     """Response model for content generation."""
 
     content: str
-    metadata: Dict[str, Any] = {}
+    metadata: dict[str, Any] = {}
 
 
 class IContentGenerator(Protocol):
@@ -37,7 +36,7 @@ class IContentGenerator(Protocol):
 class IPromptProcessor(Protocol):
     """Interface for prompt processing."""
 
-    async def process_prompt(self, prompt: str, template: Optional[str] = None) -> str:
+    async def process_prompt(self, prompt: str, template: str | None = None) -> str:
         """Process and enhance prompt."""
         ...
 
@@ -71,7 +70,7 @@ class IContentValidator(Protocol):
         """Validate generated content."""
         ...
 
-    def get_content_metrics(self, content: str) -> Dict[str, Any]:
+    def get_content_metrics(self, content: str) -> dict[str, Any]:
         """Get content quality metrics."""
         ...
 

@@ -1,7 +1,7 @@
 """Content generation engine."""
 
 import asyncio
-from typing import Any, Dict, Optional
+from typing import Any
 
 import httpx
 from pydantic import BaseModel
@@ -14,16 +14,16 @@ class GenerationRequest(BaseModel):
     """Request model for content generation."""
 
     prompt: str
-    template: Optional[str] = None
-    max_tokens: Optional[int] = None
-    temperature: Optional[float] = None
+    template: str | None = None
+    max_tokens: int | None = None
+    temperature: float | None = None
 
 
 class GenerationResponse(BaseModel):
     """Response model for content generation."""
 
     content: str
-    metadata: Dict[str, Any] = {}
+    metadata: dict[str, Any] = {}
 
 
 class ContentGenerator:
@@ -63,7 +63,7 @@ class ContentGenerator:
             },
         )
 
-    def generate(self, prompt: str, template: Optional[str] = None) -> str:
+    def generate(self, prompt: str, template: str | None = None) -> str:
         """Generate content synchronously."""
         request = GenerationRequest(
             prompt=prompt,
